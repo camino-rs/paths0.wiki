@@ -1,1 +1,1 @@
-Welcome to the paths0 wiki!
+Welcome to the paths0 wiki! This wiki hosts documentation that's not directly part of the crate.
