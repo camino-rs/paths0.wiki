@@ -57,8 +57,10 @@ First, you need to decide:
 
 3. If the working directory is part of what you're doing, do you only want to consider **tracked files**, or do you want to include **untracked files** as well? (In general, most users will exclude ignored files.)
 
-   Jujutsu does not have a notion of untracked files.
-   
+   Untracked files matter most for local workflows. Including untracked files makes sense if you think of them as files that will soon be committed. But many users leave untracked files in their repositories for long periods of time, making this a weaker heuristic. There is unfortunately not a clear answer here, and the right answer will probably depend on the specifics of the problem and users' habits.
+
+   In CI and automation, you're unlikely to see untracked files. Also, Jujutsu does not have a notion of untracked files.
+
 4. Do you need to filter by directory? Most commands here let you filter to a directory by passing in `-- path/to/directory` to the command.
 
    However, doing so might cause paths to be returned relative to the directory rather than relative to the root of the repo. You're encouraged to test commands out against your own repositories to see how this works.
