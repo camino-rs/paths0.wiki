@@ -253,5 +253,6 @@ In general, you will have an easier time if your repositories don't have criss-c
 
 **Jujutsu:**
 
-* Run `jj help file list` and `jj help diff` on the command line.
+* [`jj file list`](https://jj-vcs.github.io/jj/latest/cli-reference/#jj-file-list)
+* [`jj diff`](https://jj-vcs.github.io/jj/latest/cli-reference/#jj-diff)
 * [Jujutsu revsets](https://jj-vcs.github.io/jj/latest/revsets/)
