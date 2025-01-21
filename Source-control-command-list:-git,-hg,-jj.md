@@ -10,9 +10,9 @@ This section covers some of the facts you should keep in mind when working with 
 
 **Current directory**: The directory a command is being run from, as returned by APIs like [`std::env::current_dir`](https://doc.rust-lang.org/std/env/fn.current_dir.html). For source control commands, this is often—but not always—the same as the working directory.
 
-**Merge base**: The most recent common ancestor of two commits in version control history. Generally unique, but see the discussion on [criss-cross merges](#criss-cross-merges) below.
+**Merge base**: The [most recent common ancestor](https://stackoverflow.com/questions/1549146/git-find-the-most-recent-common-ancestor-of-two-branches) of two commits in version control history. Generally unique, but see the discussion on [criss-cross merges](#criss-cross-merges) below.
 
-**DAG**: Short for *directed acyclic graph*: a graph where the edges are directed and there are no cycles
+**DAG**: Short for [*directed acyclic graph*](https://en.wikipedia.org/wiki/Directed_acyclic_graph): a graph where the edges have arrows, and you can't traverse the graph from any node and get back to itself. Version control histories, and hash-based graphs (i.e. Merkle graphs) in general, are always DAGs.
 
 ## Null-separated paths
 
@@ -50,7 +50,7 @@ First, you need to decide:
 2. If you're performing a diff, what are you diffing from and to? There are three possible answers here:
 
    1. Between two revisions.
-   2. From the [*merge base*][mb] or [*nearest/greatest/lowest common ancestor*][lca] of two revisions, to a particular revision.
+   2. From the merge base of two revisions, to a particular revision.
    3. Between a revision and the working directory.
 
    In general, if you're concerned with what changed in a branch, you'll want to use the merge base. If you're concerned with what changed in a commit, you'll want to diff a commit against its parent(s).
@@ -65,8 +65,6 @@ First, you need to decide:
 
 (This is all a bit complicated! Feel free to take a break at this point if this is too much.)
 
-[mb]: https://stackoverflow.com/questions/1549146/git-find-the-most-recent-common-ancestor-of-two-branches
-[lca]: https://en.wikipedia.org/wiki/Lowest_common_ancestor
 
 ## Commands to run
 
