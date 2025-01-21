@@ -122,11 +122,9 @@ Here's how this breaks down:
 * **Mercurial:** `hg status --no-status --print0 --rev 'ancestor($OLD_REV,$NEW_REV)' --rev $NEW_REV` produces *null-separated* paths with the *native separator*.
 * **Jujutsu:** `jj diff --from 'fork_point($OLD_REV | $NEW_REV)' --to $NEW_REV --name-only` produces *newline-separated* paths with the *native separator*.
 
-# Advanced details
+## Advanced details
 
 This section covers other things to be aware of in some situations.
-
-## Graph conventions
 
 In all the below DAGs:
 
@@ -138,7 +136,7 @@ In all the below DAGs:
 
 *The discussion below applies to arbitrary DAGs, and does not depend on source control specifics like branch pointers, published work, and/or in-progress commits. The discussion uses these terms purely to help build an intuition.*
 
-## Criss-cross merges and multiple merge bases
+### Criss-cross merges and multiple merge bases
 
 In the above commands, we've generally assumed that two commits have only one merge base. This is generally true in linear histories.
 
