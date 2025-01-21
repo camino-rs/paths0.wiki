@@ -132,7 +132,7 @@ Here's how this breaks down:
 
 ## Advanced details
 
-This section covers other things to be aware of in some situations.
+This section covers other details that some users need to be aware of.
 
 In all of the below DAGs:
 
