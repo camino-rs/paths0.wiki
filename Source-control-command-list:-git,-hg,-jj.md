@@ -236,7 +236,7 @@ In general, you will have an easier time if your repositories don't have criss-c
 This is also the strongest technical reason why for published branches like main, linear histories are better than repeated merging.
 
 * The lack of criss-cross merges resolves a large class of ambiguities in source control operations, and makes it easier to write tools on top.
-* For tool authors, not supporting criss-cross merges is a reasonable position.
+* For tool authors, criss-cross merges introduce a fundamental ambiguity that cannot be resolved in a principled way. Tool authors have to either fail or make arbitrary choices.
 
 ### Submodules
 
