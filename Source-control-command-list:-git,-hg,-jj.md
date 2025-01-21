@@ -189,7 +189,7 @@ graph RL;
     end
 ```
 
-In this case, the merge base of **P3** and **C** is **B**.
+In this case, the merge base of **C** and **P3** is **B**.
 
 But if merges go in *both* directions, merge bases might not be unique. This situation is called a **criss-cross merge**.
 
