@@ -6,7 +6,9 @@ This section covers some of the facts you should keep in mind when working with 
 
 ## Glossary
 
-**Working directory**: The directory on your local machine containing the current version of your files that you can directly view and edit. Also known as "worktree" or "working copy".
+**Working directory**: The root directory on your local machine containing the current version of your files that you can directly view and edit. Also known as "worktree" or "working copy".
+
+**Current directory**: The directory a command is being run from, as returned by APIs like [`std::env::current_dir`](https://doc.rust-lang.org/std/env/fn.current_dir.html). For source control commands, this is often—but not always—the same as the working directory.
 
 **Merge base**: The most recent common ancestor of two commits in version control history. Generally unique, but see the discussion on [criss-cross merges](#criss-cross-merges) below.
 
