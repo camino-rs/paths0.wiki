@@ -1,4 +1,4 @@
-The most common use of this crate is with version control systems. The examples below cover three such systems: **Git**, **Mercurial**, and **Jujutsu**.
+The most common use of this crate is with version control systems. The examples below cover three such systems: **Git**, **Mercurial**, and **Jujutsu** (v0.25.0).
 
 # Considerations
 
