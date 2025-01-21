@@ -145,7 +145,7 @@ This section covers other details that some users need to be aware of.
 In all of the below DAGs:
 
 - time flows to the right
-- solid arrows go from child commits to parent ones
+- solid arrows go from child commits to parents
 - dashed arrows go from branch pointers to commits
 - **A**, **B**, **C** etc represent *published* commits on the main branch
 - **Pn** represents *in-progress* commits
