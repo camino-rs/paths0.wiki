@@ -40,7 +40,7 @@ First, you need to decide:
 2. If you're performing a diff, what are you diffing from and to? There are three possible answers here:
 
    1. Between two revisions.
-   2. From the [*merge base*][mb] or *greatest common ancestor* of two revisions, to a particular revision.
+   2. From the [*merge base*][mb] or [*nearest/greatest/lowest common ancestor*][lca] of two revisions, to a particular revision.
    3. Between a revision and the working directory.
 
    In general, if you're concerned with what changed in a branch, you'll want to use the merge base. If you're concerned with what changed in a commit, you'll want to diff a commit against its parent.
@@ -54,6 +54,9 @@ First, you need to decide:
    However, doing so might cause paths to be returned relative to the directory rather than relative to the root of the repo. You're encouraged to test commands out against your own repositories to see how this works.
 
 (This is all a bit complicated! Feel free to take a break at this point if this is too much.)
+
+[mb]: https://stackoverflow.com/questions/1549146/git-find-the-most-recent-common-ancestor-of-two-branches
+[lca]: https://en.wikipedia.org/wiki/Lowest_common_ancestor
 
 ## Commands to run
 
@@ -118,3 +121,5 @@ Here's how this breaks down:
 * **Git:** `git diff-tree -z --name-only --merge-base $OLD_REV $NEW_REV` produces *null-separated* paths with *forward slashes*.
 * **Mercurial:** `hg status --no-status --print0 --rev 'ancestor($OLD_REV,$NEW_REV)' --rev $NEW_REV` produces *null-separated* paths with the *native separator*.
 * **Jujutsu:** `jj diff --from 'fork_point($OLD_REV | $NEW_REV)' --to $NEW_REV --name-only` produces *newline-separated* paths with the *native separator*.
+
+## Advanced detail
