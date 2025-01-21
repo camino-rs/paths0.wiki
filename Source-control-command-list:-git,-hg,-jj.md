@@ -94,7 +94,7 @@ Here's how this breaks down:
 
 **List changed files from the merge base of a revision `$REV` to the working directory, *excluding* untracked files:**
 
-* **Git:** `git diff-index -m --merge-base -z --name-only $REV` produces *null-separated* paths with *forward slashes*.
+* **Git:** `git diff-index -m -z --merge-base --name-only $REV` produces *null-separated* paths with *forward slashes*.
 * **Mercurial:** `hg status --no-status --print0 --rev 'ancestor($REV,.)'` produces *null-separated* paths with the *native separator*.
 * **Jujutsu:** `jj diff --from 'fork_point(@ | $REV)' --name-only` produces *newline-separated* paths with the *native separator*.
 
@@ -138,15 +138,96 @@ In all the below DAGs:
 
 ### Criss-cross merges and multiple merge bases
 
-In the above commands, we've generally assumed that two commits have only one merge base. This is generally true in linear histories.
+In the above commands, we've generally assumed that two commits have a unique merge base. This is always true in linear histories (repositories without merges).
 
 ```mermaid
 graph RL;
+    subgraph published
     main -.-> C
     C --> B
     B --> A
+    end
+    subgraph in-progress
     wip -.-> P1
+    P1 --> A
+    end
+```
+
+In this case, the merge base of **C** and **P1** is **A**.
+
+Merge bases are also unique if merges happen in one direction. This is commonly seen if the history of main is linear, but developers use merges locally.
+
+```mermaid
+graph RL;
+    subgraph published
+    main -.-> C
+    C --> B
+    B --> A
+    end
+    subgraph in-progress
+    wip -.-> P3
+    P3 --> P2
+    P2 --> B
+    P2 --> P1
+    P1 --> A
+    end
+```
+
+In this case, the merge base of **P3** and **C** is **B**.
+
+But if merges go in *both* directions, merge bases might not be unique. This situation is called a **criss-cross merge**.
+
+```mermaid
+graph RL;
+    subgraph published
+    main
+    C
+    B
+    A
+    end
+    subgraph in-progress
+    wip
+    P3
+    P2
+    P1
+    end
+
+    main -.-> C
+    C --> B
+    B --> A
+    C --> P1
+
+    wip -.-> P3
+    P3 --> P2
+    P2 --> B
+    P2 --> P1
     P1 --> A
 ```
 
-In this case, the merge base of **C** and **P1** is **A**/.
+In this case, there is a merge from **published** to **in-progress** work, as well as one from **in-progress** work to **published** commits. Here, **C** and **P3** have two merge bases: **B** and **P1**.
+
+This is a very real problem! Statements like "list all files changed in the branch", which are meaningful with a unique merge base, become much harder to interpret.
+
+There are a [number of ways](https://tonyg.github.io/revctrl.org/CrissCrossMerge.html) to resolve criss-cross merges, but all of them are.
+
+The behavior of the above commands with criss-cross merges generally varies. With Git, one of the merge bases is arbitrarily picked. With Jujutsu, the `fork_point` revset will return
+
+# References
+
+**Git:**
+
+* [`git-merge-base`](https://git-scm.com/docs/git-merge-base)
+* [`git-diff-index`](https://git-scm.com/docs/git-diff-index)
+* [`git-diff-tree`](https://git-scm.com/docs/git-diff-tree)
+* [`git-ls-files`](https://git-scm.com/docs/git-ls-files)
+
+**Mercurial:**
+
+* [`hg files`](https://repo.mercurial-scm.org/hg/help/files)
+* [`hg status`](https://repo.mercurial-scm.org/hg/help/status)
+* [Mercurial revsets](https://repo.mercurial-scm.org/hg/help/revsets)
+
+**Jujutsu:**
+
+* Run `jj help file list` and `jj help diff` on the command line.
+* [Jujutsu revsets](https://jj-vcs.github.io/jj/latest/revsets/)
