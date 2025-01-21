@@ -208,9 +208,14 @@ In this case, there is a merge from **published** to **in-progress** work, as we
 
 This is a very real problem! Statements like "list all files changed in the branch", which are meaningful with a unique merge base, become much harder to interpret.
 
-There are a [number of ways](https://tonyg.github.io/revctrl.org/CrissCrossMerge.html) to resolve criss-cross merges, but all of them are.
+There are a [number of ways](https://tonyg.github.io/revctrl.org/CrissCrossMerge.html) to resolve criss-cross merges, but all of them have upsides and downsides.
 
-The behavior of the above commands with criss-cross merges generally varies. With Git, one of the merge bases is arbitrarily picked. With Jujutsu, the `fork_point` revset will return
+The behavior of the above commands with criss-cross merges varies.
+
+* With Git and Jujutsu, the commands fail.
+* With Mercurial, one of the merge bases is arbitrarily picked.
+
+In general, you will have an easier time if your repositories don't have criss-cross merges. The easiest way to systematically prevent the existence of criss-cross merges is to **maintain a linear history on main** -- if merges are one-directional, criss-cross merges will never happen. (Users might still create criss-cross merges locally, but it's quite rare in practice.
 
 # References
 
