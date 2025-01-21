@@ -37,7 +37,9 @@ This crate provides a way to convert any of these representations to one of your
 
 ## Untracked files in Git
 
-Several of the Git recipes say that you need to obtain the list of untracked files, and combine it with the list obtained from a command. Note that the lists can have duplicate entries in some situations. (For example, a file was marked removed, then re-created as untracked.) So be sure to use a set union operation on the files, not just a list concatenation.
+Several of the Git recipes say that you need to obtain the list of untracked files, and combine it with the list obtained from a command. Note that the lists can have duplicate entries in some situations. (For example, a file was marked removed, then re-created as untracked.)
+
+So be sure to use a set union operation on the files, not just a list concatenation.
 
 ## Current directory
 
