@@ -237,7 +237,7 @@ In general, you will have an easier time if your repositories don't have criss-c
 
 ### Submodules
 
-The above commands don't handle [Git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules). While submodules can solve certain dependency management problems, they introduce vast amounts of complexity in path handling and repository management. Common challenges include:
+The above commands don't handle [Git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules). While submodules can solve certain dependency management problems, they introduce vast amounts of complexity in operations that are otherwise straightforward. Some considerations include:
 
 - Paths may need to be handled relative to submodule roots
 - Different versions of submodules may contain different file structures
