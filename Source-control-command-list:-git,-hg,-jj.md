@@ -2,7 +2,15 @@ The most common use of this crate is with version control systems. The examples 
 
 # Considerations
 
-This section covers some of the considerations you should keep in mind when working with paths in a version control system.
+This section covers some of the facts you should keep in mind when working with paths in a version control system.
+
+## Glossary
+
+**Working directory**: The directory on your local machine containing the current version of your files that you can directly view and edit. Also known as "worktree" or "working copy".
+
+**Merge base**: The most recent common ancestor of two commits in version control history. Generally unique, but see the discussion on [criss-cross merges](#criss-cross-merges) below.
+
+**DAG**: Short for *directed acyclic graph*: a graph where the edges are directed and there are no cycles
 
 ## Null-separated paths
 
@@ -126,17 +134,17 @@ Here's how this breaks down:
 
 This section covers other things to be aware of in some situations.
 
-In all the below DAGs:
+In all of the below DAGs:
 
 - time flows to the right
 - solid arrows go from child commits to parent ones
 - dashed arrows go from branch pointers to commits
 - **A**, **B**, **C** etc represent *published* commits on the main branch
-- **Pn** and **Qn** represent *in-progress* commits
+- **Pn** represents *in-progress* commits
 
 *The discussion below applies to arbitrary DAGs, and does not depend on source control specifics like branch pointers, published work, and/or in-progress commits. The discussion uses these terms purely to help build an intuition.*
 
-### Criss-cross merges and multiple merge bases
+### Criss-cross merges
 
 In the above commands, we've generally assumed that two commits have a unique merge base. This is always true in linear histories (repositories without merges).
 
