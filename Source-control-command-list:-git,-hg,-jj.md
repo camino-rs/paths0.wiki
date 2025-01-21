@@ -227,6 +227,7 @@ In general, you will have an easier time if your repositories don't have criss-c
 * [`git-diff-index`](https://git-scm.com/docs/git-diff-index)
 * [`git-diff-tree`](https://git-scm.com/docs/git-diff-tree)
 * [`git-ls-files`](https://git-scm.com/docs/git-ls-files)
+* [`git-ls-tree`](https://git-scm.com/docs/git-ls-tree)
 
 **Mercurial:**
 
