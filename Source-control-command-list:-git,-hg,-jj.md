@@ -233,7 +233,7 @@ The behavior of the above commands with criss-cross merges varies.
 
 In general, you will have an easier time if your repositories don't have criss-cross merges. The easiest way to systematically prevent the existence of criss-cross merges is to **maintain a linear history on main**: if merges are one-directional, criss-cross merges will never happen. Users might still create criss-cross merges locally, but in the writer's extensive experience deploying source control to tens of thousands of users over many years, users almost never create criss-cross merges within their own work.
 
-(This is also the strongest technical reason why for published branches, linear histories are better than merges. The lack of criss-cross merges makes a number of source control algorithms function better.)
+(This is also the strongest technical reason why for published branches, linear histories are better than merges. The lack of criss-cross merges resolves a large class of ambiguities in source control operations, and makes it much easier to write tools on top.)
 
 ### Submodules
 
