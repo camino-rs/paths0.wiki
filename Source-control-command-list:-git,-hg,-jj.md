@@ -1,4 +1,4 @@
-The most common use of this crate is with version control systems. The examples below cover three such systems: **Git**, **Mercurial**, and **Jujutsu** (v0.25.0).
+The most common use of this crate is with version control systems. The examples below cover three such systems: [**Git**](https://git-scm.com/), [**Mercurial**](https://www.mercurial-scm.org/) (including [**Sapling**](https://sapling-scm.com/)), and [**Jujutsu**](https://github.com/jj-vcs/jj) (v0.25.0).
 
 # Considerations
 
@@ -215,7 +215,7 @@ The behavior of the above commands with criss-cross merges varies.
 * With Git and Jujutsu, the commands fail.
 * With Mercurial, one of the merge bases is arbitrarily picked.
 
-In general, you will have an easier time if your repositories don't have criss-cross merges. The easiest way to systematically prevent the existence of criss-cross merges is to **maintain a linear history on main** -- if merges are one-directional, criss-cross merges will never happen. (Users might still create criss-cross merges locally, but it's quite rare in practice.
+In general, you will have an easier time if your repositories don't have criss-cross merges. The easiest way to systematically prevent the existence of criss-cross merges is to **maintain a linear history on main** -- if merges are one-directional, criss-cross merges will never happen. Users might still create criss-cross merges locally, but in the writer's extensive experience deploying source control to tens of thousands of users over many years, users almost never create criss-cross merges themselves.
 
 # References
 
