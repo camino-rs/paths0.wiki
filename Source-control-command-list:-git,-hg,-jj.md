@@ -235,6 +235,10 @@ In general, you will have an easier time if your repositories don't have criss-c
 
 (This is also the strongest technical reason why for published branches, linear histories are better than merges. The lack of criss-cross merges makes a number of source control algorithms function better.)
 
+### Submodules
+
+The above commands don't pay much attention to [Git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules). The author believes that submodules are a feature of last resort that should be avoided as much as possible. If you need to support submodules, you're encouraged to do your own research.
+
 # References
 
 **Git:**
