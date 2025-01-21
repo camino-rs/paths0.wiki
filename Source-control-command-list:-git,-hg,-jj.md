@@ -43,7 +43,7 @@ First, you need to decide:
    2. From the [*merge base*][mb] or [*nearest/greatest/lowest common ancestor*][lca] of two revisions, to a particular revision.
    3. Between a revision and the working directory.
 
-   In general, if you're concerned with what changed in a branch, you'll want to use the merge base. If you're concerned with what changed in a commit, you'll want to diff a commit against its parent.
+   In general, if you're concerned with what changed in a branch, you'll want to use the merge base. If you're concerned with what changed in a commit, you'll want to diff a commit against its parent(s).
 
 3. If the working directory is part of what you're doing, do you only want to consider **tracked files**, or do you want to include **untracked files** as well? (In general, most users will exclude ignored files.)
 
@@ -212,10 +212,12 @@ There are a [number of ways](https://tonyg.github.io/revctrl.org/CrissCrossMerge
 
 The behavior of the above commands with criss-cross merges varies.
 
-* With Git and Jujutsu, the commands fail.
+* With Git and Jujutsu, the commands above fail.
 * With Mercurial, one of the merge bases is arbitrarily picked.
 
-In general, you will have an easier time if your repositories don't have criss-cross merges. The easiest way to systematically prevent the existence of criss-cross merges is to **maintain a linear history on main** -- if merges are one-directional, criss-cross merges will never happen. Users might still create criss-cross merges locally, but in the writer's extensive experience deploying source control to tens of thousands of users over many years, users almost never create criss-cross merges themselves.
+In general, you will have an easier time if your repositories don't have criss-cross merges. The easiest way to systematically prevent the existence of criss-cross merges is to **maintain a linear history on main**: if merges are one-directional, criss-cross merges will never happen. Users might still create criss-cross merges locally, but in the writer's extensive experience deploying source control to tens of thousands of users over many years, users almost never create criss-cross merges within their own work.
+
+(This is also the strongest technical reason why for published branches, linear histories are better than merges. The lack of criss-cross merges makes a number of source control algorithms function better.)
 
 # References
 
