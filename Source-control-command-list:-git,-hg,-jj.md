@@ -131,7 +131,7 @@ In all the below DAGs:
 - time flows to the right
 - solid arrows go from child commits to parent ones
 - dashed arrows go from branch pointers to commits
-- A, B, C etc represent *published* commits on the main branch
+- **A**, **B**, **C** etc represent *published* commits on the main branch
 - **Pn** and **Qn** represent *in-progress* commits
 
 *The discussion below applies to arbitrary DAGs, and does not depend on source control specifics like branch pointers, published work, and/or in-progress commits. The discussion uses these terms purely to help build an intuition.*
@@ -149,4 +149,4 @@ graph RL;
     P1 --> A
 ```
 
-In this case, 
+In this case, the merge base of **C** and **P1** is **A**/.
