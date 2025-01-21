@@ -51,9 +51,9 @@ Here's a set of recipes for how to make such paths in Git, Mercurial, and Jujuts
 
 First, you need to decide:
 
-1. What query do you want to perform? In general, you may either want to **list** all files in the working directory or in a revision, or to perform a **diff** of some kind.
+1. What query do you want to perform? In general, you may either want to list **all files** in the working directory or in a revision, or to list **changed files** by performing a diff of some kind.
 
-2. If you're performing a diff, what are you diffing from and to? There are three possible answers here:
+2. If you're listing changed files, what are you diffing from and to? There are three possible answers here:
 
    1. Between two revisions.
    2. From the merge base of two revisions, to a particular revision.
